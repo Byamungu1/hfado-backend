@@ -51,11 +51,11 @@ class Project(models.Model):
      ('running', 'Running'),
      ('completed', 'Completed'),                       
                             )
-    title=models.CharField(max_length=25)
+    title=models.CharField(max_length=40)
     slug=models.SlugField(max_length=25, unique=True)
     status=models.CharField(choices=(ORDER_STATUS_CHOICES), default='Awaiting_funding', max_length=25)
     department=models.CharField(max_length=25)
-    summary=models.TextField(default='', max_length=100)
+    summary=models.TextField(default='', max_length=200)
     objective=models.TextField(default='', max_length=100)
     funding_needed_kes=models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     funding_progress_notes=models.TextField(default='', max_length=100)
