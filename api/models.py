@@ -1,5 +1,6 @@
 from django.db import models
 from django.contrib.auth.models import AbstractUser
+from django.core.validators import URLValidator
 
 # Create your models here.
 
@@ -8,10 +9,10 @@ class User(AbstractUser):
     USER_ROLE = ((
     'admin', 'Admin'),
     ('staff', 'Staff')
-)
-    
-    email= models.EmailField()
-    role=models.CharField(choices=(USER_ROLE), default='staff', max_length=20)
+    )
+
+    email = models.EmailField(unique=True)
+    role = models.CharField(choices=USER_ROLE, default='staff', max_length=20)
     
 class ProduceItem(models.Model):
     CATEGORY_CHOICES = ((
@@ -97,5 +98,43 @@ class ContactInquiry(models.Model):
     message=models.TextField(default='', max_length=100)
     is_resolved=models.BooleanField(default=False)
     created_at=models.DateTimeField(auto_now_add=True)
+    
+class AboutUs(models.Model):
+    history=models.CharField(max_length=40)
+    slug=models.SlugField(max_length=25, unique=True)
+    mission=models.TextField(default='', max_length=200)
+    vision=models.URLField(default='', max_length=100)
+    coreValues=models.JSONField(default=list, blank=True)
+    revenueSources=models.JSONField(default=list, blank=True)
+    reinvestmentAreas=models.JSONField(default=list, blank=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+
+
+class Department(models.Model):
+    name=models.CharField(max_length=25)
+    slug=models.SlugField(max_length=25, unique=True)
+    description=models.TextField(default='', max_length=200)
+    keyActivities=models.JSONField(default=list, blank=True)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+    
+
+class TeamMember(models.Model):
+    name=models.CharField(max_length=25)
+    slug=models.SlugField(max_length=25, unique=True)
+    role=models.CharField(max_length=25)
+    department_id=models.ForeignKey(Department, on_delete=models.CASCADE, related_name='team_members')
+    bio=models.TextField(default='', max_length=200)
+    profile_image_url=models.URLField(default='', max_length=100)
+    created_at=models.DateTimeField(auto_now_add=True)
+    updated_at=models.DateTimeField(auto_now=True)
+class ContactUs(models.Model):
+    address=models.CharField(max_length=100)
+    phone_number=models.CharField(max_length=15)
+    email=models.EmailField()
+    facebook_url=models.URLField(default='', max_length=100)
+    instagram_url=models.URLField(default='', max_length=100)
+    linkedin_url=models.URLField(default='', max_length=100)
     
     
