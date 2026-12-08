@@ -103,7 +103,7 @@ class AboutUs(models.Model):
     history=models.CharField(max_length=40)
     slug=models.SlugField(max_length=25, unique=True)
     mission=models.TextField(default='', max_length=200)
-    vision=models.URLField(default='', max_length=100)
+    vision=models.TextField(default='', max_length=100)
     coreValues=models.JSONField(default=list, blank=True)
     revenueSources=models.JSONField(default=list, blank=True)
     reinvestmentAreas=models.JSONField(default=list, blank=True)
