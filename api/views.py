@@ -114,6 +114,9 @@ class AboutUsDetailView(generics.RetrieveUpdateDestroyAPIView):
 class DepartmentListCreateView(generics.ListCreateAPIView):
     queryset = Department.objects.all()
     serializer_class = DepartmentSerializer
+    
+    authentication_classes = []
+    permission_classes = []
 
 
 class DepartmentDetailView(generics.RetrieveUpdateDestroyAPIView):
