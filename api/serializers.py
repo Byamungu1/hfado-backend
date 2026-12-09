@@ -28,7 +28,7 @@ class ProjectSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'title', 'slug', 'status', 'department',
             'summary', 'objective', 'funding_needed_kes',
-            'funding_progress_notes', 'cover_image_url',
+            'funding_progress_notes', 'cover_image_url', 'percentage_funded',
             'created_at', 'updated_at'
         ]
         read_only_fields = ['id', 'created_at', 'updated_at']

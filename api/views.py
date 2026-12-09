@@ -1,4 +1,5 @@
-from rest_framework import generics
+from rest_framework import generics, permissions
+from rest_framework.permissions import IsAuthenticated
 from .models import (
     User, ProduceItem, Project, ProduceOrder,
     ContactInquiry, AboutUs, Department, TeamMember, ContactUs
@@ -10,138 +11,289 @@ from .serializers import (
 )
 
 
-class UserListCreateView(generics.ListCreateAPIView):
+class UserListView(generics.ListAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
-    
     permission_classes = []
     authentication_classes = []
-    
 
 
-class UserDetailView(generics.RetrieveUpdateDestroyAPIView):
+class UserCreateView(generics.CreateAPIView):
     queryset = User.objects.all()
     serializer_class = UserSerializer
-    
+    permission_classes = [IsAuthenticated]
+
+
+class UserDetailView(generics.RetrieveAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
     permission_classes = []
     authentication_classes = []
-    
 
 
-class ProduceItemListCreateView(generics.ListCreateAPIView):
+class UserUpdateView(generics.UpdateAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class UserDeleteView(generics.DestroyAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class ProduceItemListView(generics.ListAPIView):
     queryset = ProduceItem.objects.all()
     serializer_class = ProduceItemSerializer
-    
     permission_classes = []
     authentication_classes = []
-    
 
 
-class ProduceItemDetailView(generics.RetrieveUpdateDestroyAPIView):
+class ProduceItemCreateView(generics.CreateAPIView):
     queryset = ProduceItem.objects.all()
     serializer_class = ProduceItemSerializer
-    
+    permission_classes = [IsAuthenticated]
+
+
+class ProduceItemDetailView(generics.RetrieveAPIView):
+    queryset = ProduceItem.objects.all()
+    serializer_class = ProduceItemSerializer
     permission_classes = []
     authentication_classes = []
-    
 
-class ProjectListCreateView(generics.ListCreateAPIView):
+
+class ProduceItemUpdateView(generics.UpdateAPIView):
+    queryset = ProduceItem.objects.all()
+    serializer_class = ProduceItemSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class ProduceItemDeleteView(generics.DestroyAPIView):
+    queryset = ProduceItem.objects.all()
+    serializer_class = ProduceItemSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class ProjectListView(generics.ListAPIView):
     queryset = Project.objects.all()
     serializer_class = ProjectSerializer
-    
     permission_classes = []
     authentication_classes = []
-    
 
 
-class ProjectDetailView(generics.RetrieveUpdateDestroyAPIView):
+class ProjectCreateView(generics.CreateAPIView):
     queryset = Project.objects.all()
     serializer_class = ProjectSerializer
-    
+    permission_classes = [IsAuthenticated]
+
+
+class ProjectDetailView(generics.RetrieveAPIView):
+    queryset = Project.objects.all()
+    serializer_class = ProjectSerializer
     permission_classes = []
     authentication_classes = []
-    
 
 
-class ProduceOrderListCreateView(generics.ListCreateAPIView):
+class ProjectUpdateView(generics.UpdateAPIView):
+    queryset = Project.objects.all()
+    serializer_class = ProjectSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class ProjectDeleteView(generics.DestroyAPIView):
+    queryset = Project.objects.all()
+    serializer_class = ProjectSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class ProduceOrderListView(generics.ListAPIView):
     queryset = ProduceOrder.objects.all()
     serializer_class = ProduceOrderSerializer
-    
     permission_classes = []
     authentication_classes = []
 
 
-class ProduceOrderDetailView(generics.RetrieveUpdateDestroyAPIView):
+class ProduceOrderCreateView(generics.CreateAPIView):
     queryset = ProduceOrder.objects.all()
     serializer_class = ProduceOrderSerializer
-    
+    permission_classes = []
+
+
+class ProduceOrderDetailView(generics.RetrieveAPIView):
+    queryset = ProduceOrder.objects.all()
+    serializer_class = ProduceOrderSerializer
     permission_classes = []
     authentication_classes = []
-    
 
 
-class ContactInquiryListCreateView(generics.ListCreateAPIView):
+class ProduceOrderUpdateView(generics.UpdateAPIView):
+    queryset = ProduceOrder.objects.all()
+    serializer_class = ProduceOrderSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class ProduceOrderDeleteView(generics.DestroyAPIView):
+    queryset = ProduceOrder.objects.all()
+    serializer_class = ProduceOrderSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class ContactInquiryListView(generics.ListAPIView):
     queryset = ContactInquiry.objects.all()
     serializer_class = ContactInquirySerializer
-    
     permission_classes = []
     authentication_classes = []
 
 
-class ContactInquiryDetailView(generics.RetrieveUpdateDestroyAPIView):
+class ContactInquiryCreateView(generics.CreateAPIView):
     queryset = ContactInquiry.objects.all()
     serializer_class = ContactInquirySerializer
-    
+    permission_classes = []
+
+
+class ContactInquiryDetailView(generics.RetrieveAPIView):
+    queryset = ContactInquiry.objects.all()
+    serializer_class = ContactInquirySerializer
     permission_classes = []
     authentication_classes = []
 
 
-class AboutUsListCreateView(generics.ListCreateAPIView):
+class ContactInquiryUpdateView(generics.UpdateAPIView):
+    queryset = ContactInquiry.objects.all()
+    serializer_class = ContactInquirySerializer
+    permission_classes = [IsAuthenticated]
+
+
+class ContactInquiryDeleteView(generics.DestroyAPIView):
+    queryset = ContactInquiry.objects.all()
+    serializer_class = ContactInquirySerializer
+    permission_classes = [IsAuthenticated]
+
+
+class AboutUsListView(generics.ListAPIView):
     queryset = AboutUs.objects.all()
     serializer_class = AboutUsSerializer
-    
     permission_classes = []
     authentication_classes = []
 
-class AboutUsDetailView(generics.RetrieveUpdateDestroyAPIView):
+
+class AboutUsCreateView(generics.CreateAPIView):
     queryset = AboutUs.objects.all()
     serializer_class = AboutUsSerializer
-    
+    permission_classes = [IsAuthenticated]
+
+
+class AboutUsDetailView(generics.RetrieveAPIView):
+    queryset = AboutUs.objects.all()
+    serializer_class = AboutUsSerializer
     permission_classes = []
     authentication_classes = []
 
 
-class DepartmentListCreateView(generics.ListCreateAPIView):
+class AboutUsUpdateView(generics.UpdateAPIView):
+    queryset = AboutUs.objects.all()
+    serializer_class = AboutUsSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class AboutUsDeleteView(generics.DestroyAPIView):
+    queryset = AboutUs.objects.all()
+    serializer_class = AboutUsSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class DepartmentListView(generics.ListAPIView):
     queryset = Department.objects.all()
     serializer_class = DepartmentSerializer
-    
-    authentication_classes = []
     permission_classes = []
+    authentication_classes = []
 
 
-class DepartmentDetailView(generics.RetrieveUpdateDestroyAPIView):
+class DepartmentCreateView(generics.CreateAPIView):
     queryset = Department.objects.all()
     serializer_class = DepartmentSerializer
+    permission_classes = [IsAuthenticated]
 
 
-class TeamMemberListCreateView(generics.ListCreateAPIView):
+class DepartmentDetailView(generics.RetrieveAPIView):
+    queryset = Department.objects.all()
+    serializer_class = DepartmentSerializer
+    permission_classes = []
+    authentication_classes = []
+
+
+class DepartmentUpdateView(generics.UpdateAPIView):
+    queryset = Department.objects.all()
+    serializer_class = DepartmentSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class DepartmentDeleteView(generics.DestroyAPIView):
+    queryset = Department.objects.all()
+    serializer_class = DepartmentSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class TeamMemberListView(generics.ListAPIView):
     queryset = TeamMember.objects.all()
     serializer_class = TeamMemberSerializer
-    
+    permission_classes = []
+    authentication_classes = []
 
-class TeamMemberDetailView(generics.RetrieveUpdateDestroyAPIView):
+
+class TeamMemberCreateView(generics.CreateAPIView):
     queryset = TeamMember.objects.all()
     serializer_class = TeamMemberSerializer
-    
+    permission_classes = [IsAuthenticated]
 
 
-class ContactUsListCreateView(generics.ListCreateAPIView):
+class TeamMemberDetailView(generics.RetrieveAPIView):
+    queryset = TeamMember.objects.all()
+    serializer_class = TeamMemberSerializer
+    permission_classes = []
+    authentication_classes = []
+
+
+class TeamMemberUpdateView(generics.UpdateAPIView):
+    queryset = TeamMember.objects.all()
+    serializer_class = TeamMemberSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class TeamMemberDeleteView(generics.DestroyAPIView):
+    queryset = TeamMember.objects.all()
+    serializer_class = TeamMemberSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class ContactUsListView(generics.ListAPIView):
     queryset = ContactUs.objects.all()
     serializer_class = ContactUsSerializer
-    
+    permission_classes = []
+    authentication_classes = []
 
 
-class ContactUsDetailView(generics.RetrieveUpdateDestroyAPIView):
+class ContactUsCreateView(generics.CreateAPIView):
     queryset = ContactUs.objects.all()
     serializer_class = ContactUsSerializer
-    
+    permission_classes = [IsAuthenticated]
+
+
+class ContactUsDetailView(generics.RetrieveAPIView):
+    queryset = ContactUs.objects.all()
+    serializer_class = ContactUsSerializer
+    permission_classes = []
+    authentication_classes = []
+
+
+class ContactUsUpdateView(generics.UpdateAPIView):
+    queryset = ContactUs.objects.all()
+    serializer_class = ContactUsSerializer
+    permission_classes = [IsAuthenticated]
+
+
+class ContactUsDeleteView(generics.DestroyAPIView):
+    queryset = ContactUs.objects.all()
+    serializer_class = ContactUsSerializer
+    permission_classes = [IsAuthenticated]
