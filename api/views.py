@@ -1,5 +1,12 @@
 from rest_framework import generics, permissions
 from rest_framework.permissions import IsAuthenticated
+
+from rest_framework.response import Response
+
+from rest_framework.views import APIView
+from rest_framework import status
+
+from rest_framework_simplejwt.views import TokenObtainPairView
 from .models import (
     User, ProduceItem, Project, ProduceOrder,
     ContactInquiry, AboutUs, Department, TeamMember, ContactUs
@@ -7,9 +14,19 @@ from .models import (
 from .serializers import (
     UserSerializer, ProduceItemSerializer, ProjectSerializer,
     ProduceOrderSerializer, ContactInquirySerializer, AboutUsSerializer,
-    DepartmentSerializer, TeamMemberSerializer, ContactUsSerializer
+    DepartmentSerializer, TeamMemberSerializer, ContactUsSerializer, CustomTokenObtainPairSerializer
 )
 
+class CustomTokenObtainPairView(TokenObtainPairView):
+    serializer_class = CustomTokenObtainPairSerializer
+
+
+class CurrentUserView(APIView):
+    permission_classes = [IsAuthenticated]
+
+    def get(self, request):
+        serializer = UserSerializer(request.user)
+        return Response({"success": True, "data": serializer.data}, status=status.HTTP_200_OK)
 
 class UserListView(generics.ListAPIView):
     queryset = User.objects.all()
@@ -53,7 +70,8 @@ class ProduceItemListView(generics.ListAPIView):
 class ProduceItemCreateView(generics.CreateAPIView):
     queryset = ProduceItem.objects.all()
     serializer_class = ProduceItemSerializer
-    permission_classes = [IsAuthenticated]
+    permission_classes = []
+    authentication_classes = []
 
 
 class ProduceItemDetailView(generics.RetrieveAPIView):
@@ -85,7 +103,7 @@ class ProjectListView(generics.ListAPIView):
 class ProjectCreateView(generics.CreateAPIView):
     queryset = Project.objects.all()
     serializer_class = ProjectSerializer
-    permission_classes = [IsAuthenticated]
+    #permission_classes = [IsAuthenticated]
 
 
 class ProjectDetailView(generics.RetrieveAPIView):
@@ -118,6 +136,7 @@ class ProduceOrderCreateView(generics.CreateAPIView):
     queryset = ProduceOrder.objects.all()
     serializer_class = ProduceOrderSerializer
     permission_classes = []
+    authentication_classes = []
 
 
 class ProduceOrderDetailView(generics.RetrieveAPIView):
@@ -150,6 +169,8 @@ class ContactInquiryCreateView(generics.CreateAPIView):
     queryset = ContactInquiry.objects.all()
     serializer_class = ContactInquirySerializer
     permission_classes = []
+    authentication_classes = []
+
 
 
 class ContactInquiryDetailView(generics.RetrieveAPIView):

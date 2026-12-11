@@ -40,7 +40,7 @@ class ProduceItem(models.Model):
     price=models.DecimalField(max_digits=10, decimal_places=2)
     stock_status=models.CharField(choices=STOCK_STATUS_CHOICES, default='in_stock', max_length=20)
     description=models.TextField(default='', max_length=100)
-    image_url=models.URLField(default='', max_length=100)
+    image=models.ImageField(upload_to='produce_images/', blank=True, null=True)
     updated_at=models.DateTimeField(auto_now=True)
     
     class Meta:
@@ -60,7 +60,7 @@ class Project(models.Model):
     objective=models.TextField(default='', max_length=100)
     funding_needed_kes=models.DecimalField(max_digits=10, decimal_places=2, null=True, blank=True)
     funding_progress_notes=models.TextField(default='', max_length=100)
-    cover_image_url=models.URLField(default='', max_length=100)
+    cover_image=models.ImageField(upload_to='project_images/', blank=True, null=True)
     percentage_funded=models.DecimalField(max_digits=5, decimal_places=2, default=0.00)
     created_at=models.DateTimeField(auto_now_add=True)
     updated_at=models.DateTimeField(auto_now=True)

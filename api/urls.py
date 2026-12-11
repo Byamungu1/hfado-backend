@@ -8,16 +8,20 @@ from .views import (
     AboutUsListView, AboutUsCreateView, AboutUsDetailView, AboutUsUpdateView, AboutUsDeleteView,
     DepartmentListView, DepartmentCreateView, DepartmentDetailView, DepartmentUpdateView, DepartmentDeleteView,
     TeamMemberListView, TeamMemberCreateView, TeamMemberDetailView, TeamMemberUpdateView, TeamMemberDeleteView,
-    ContactUsListView, ContactUsCreateView, ContactUsDetailView, ContactUsUpdateView, ContactUsDeleteView
+    ContactUsListView, ContactUsCreateView, ContactUsDetailView, ContactUsUpdateView, ContactUsDeleteView, CustomTokenObtainPairView,
+    CurrentUserView
 )
 
 urlpatterns = [
     # User endpoints
+    path('auth/login/', CustomTokenObtainPairView.as_view(), name='user-login'),
     path('users/', UserListView.as_view(), name='user-list'),
     path('users/create/', UserCreateView.as_view(), name='user-create'),
     path('users/<int:pk>/', UserDetailView.as_view(), name='user-detail'),
     path('users/<int:pk>/update/', UserUpdateView.as_view(), name='user-update'),
     path('users/<int:pk>/delete/', UserDeleteView.as_view(), name='user-delete'),
+    
+    path('user/me/', CurrentUserView.as_view(), name='current-user'),
 
     # ProduceItem endpoints
     path('produce-items/', ProduceItemListView.as_view(), name='produce-item-list'),

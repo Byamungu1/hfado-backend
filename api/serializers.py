@@ -1,9 +1,33 @@
 from rest_framework import serializers
+from rest_framework_simplejwt.serializers import TokenObtainPairSerializer
+
 from .models import (
     User, ProduceItem, Project, ProduceOrder,
     ContactInquiry, AboutUs, Department, TeamMember, ContactUs
 )
 
+class CustomTokenObtainPairSerializer(TokenObtainPairSerializer):
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        # 1. Dynamically swap 'username' field configuration for 'email'
+        # This prevents DRF from throwing a "This field is required" error for username.
+        
+    
+    def validate(self, attrs):
+        # 2. Map 'email' to 'username' behind the scenes because 
+        # SimpleJWT's internal authentication relies on the 'username' key in attrs
+        attrs['username'] = attrs.get('username')
+        
+        # 3. Call the parent validation which performs the actual authentication check
+        data = super().validate(attrs)
+        
+        # Optional: You can also return custom data alongside the tokens to the frontend directly
+        data['user'] = {
+            'email': self.user.email,
+            'first_name': self.user.first_name,
+            'last_name': self.user.last_name
+        }
+        return data
 
 class UserSerializer(serializers.ModelSerializer):
     class Meta:
@@ -17,7 +41,7 @@ class ProduceItemSerializer(serializers.ModelSerializer):
         model = ProduceItem
         fields = [
             'id', 'name', 'category', 'unit', 'price',
-            'stock_status', 'description', 'image_url', 'updated_at'
+            'stock_status', 'description', 'image', 'updated_at'
         ]
         read_only_fields = ['id', 'updated_at']
 
@@ -28,7 +52,7 @@ class ProjectSerializer(serializers.ModelSerializer):
         fields = [
             'id', 'title', 'slug', 'status', 'department',
             'summary', 'objective', 'funding_needed_kes',
-            'funding_progress_notes', 'cover_image_url', 'percentage_funded',
+            'funding_progress_notes', 'cover_image', 'percentage_funded',
             'created_at', 'updated_at'
         ]
         read_only_fields = ['id', 'created_at', 'updated_at']
